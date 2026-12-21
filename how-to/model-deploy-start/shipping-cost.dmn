@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+  xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+  xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+  id="shipping-rules" name="Shipping rules"
+  namespace="https://github.com/pbinitiative/zenbpm-examples">
+  <decision id="shipping-cost" name="Shipping cost">
+    <decisionTable id="DecisionTable_ShippingCost" hitPolicy="UNIQUE">
+      <input id="Input_Express" label="Express delivery">
+        <inputExpression id="InputExpression_Express" typeRef="boolean">
+          <text>order.express</text>
+        </inputExpression>
+      </input>
+      <output id="Output_Cost" label="Cost (EUR)" name="cost" typeRef="number" />
+      <rule id="Rule_Express">
+        <inputEntry id="UnaryTests_Express">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_ExpressCost">
+          <text>14.9</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_Standard">
+        <inputEntry id="UnaryTests_Standard">
+          <text>false</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_StandardCost">
+          <text>4.9</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_ShippingRules">
+      <dmndi:DMNShape id="DMNShape_ShippingCost" dmnElementRef="shipping-cost">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

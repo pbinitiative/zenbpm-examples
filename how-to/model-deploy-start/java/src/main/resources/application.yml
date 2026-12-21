@@ -1,0 +1,15 @@
+# Where the application finds the engine's REST API. The port matches the
+# docker-compose.yml in the root of this repository.
+zenbpm:
+  restUrl: http://localhost:8080/v1
+  jobWorkerEnabled: false   # this example deploys and starts; it runs no job workers
+
+spring:
+  main:
+    banner-mode: off
+
+# The example runs no telemetry collector; without this the client keeps logging
+# export errors.
+otel:
+  sdk:
+    disabled: true
