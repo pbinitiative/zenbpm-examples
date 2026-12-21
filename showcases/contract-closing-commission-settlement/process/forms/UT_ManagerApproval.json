@@ -7,6 +7,17 @@
       "type": "text",
       "id": "approvalInfo",
       "text": "Please review the commission for approval.\n\n**Client:** {{= clientName }}\n**Region:** {{= clientRegion }}\n**Contract type:** {{= contractType }}\n**Contract value:** {{= contractValue }} USD\n**Payment terms:** {{= paymentTerms }}\n\n**Proposed commission: {{= commission.commission }} USD**"
+    },
+    {
+      "type": "radio",
+      "id": "commissionApproved",
+      "key": "commissionApproved",
+      "label": "Do you approve this commission?",
+      "values": [
+        { "label": "Yes", "value": true },
+        { "label": "No", "value": false }
+      ],
+      "validate": { "required": true }
     }
   ]
 }

@@ -26,7 +26,7 @@ func (w *Worker) Handler(ctx context.Context, job *proto.WaitingJob) (map[string
 	log.Printf("[openai-connector] Received job %d", jobKey)
 
 	variables := map[string]any{}
-	if err := json.Unmarshal(job.Variables, &variables); err != nil {
+	if err := json.Unmarshal(job.InputVariables, &variables); err != nil {
 		return nil, &zenclient.WorkerError{
 			Err:       fmt.Errorf("failed to unmarshal variables: %w", err),
 			ErrorCode: "PARSE_ERROR",

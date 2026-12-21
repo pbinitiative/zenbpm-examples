@@ -30,11 +30,11 @@ A full end-to-end contract closing and commission settlement application demonst
 The process covers the full lifecycle from contract creation to commission payout:
 
 1. **Create the contract** — salesperson fills in client details, region, contract type, value and payment terms
-2. **Electronically sign** — director signs the contract
-3. **Send to client** — service task dispatches the contract by e-mail
+2. **Sign electronically** — director signs the contract
+3. **Send to client** — send task dispatches the contract by e-mail
 4. **Determine commission** — DMN decision evaluates region × contract value × contract type × payment terms
-5. **Approve commission** *(EMEA & LATAM only)* — director reviews and approves the proposed commission
-6. **Show commission** — salesperson is notified of the final commission amount
+5. **Approve commission** *(EMEA & LATAM only)* — director approves or rejects the proposed commission; a rejection ends the process
+6. **Review commission** — salesperson reviews the final commission amount
 
 ## Directory Structure
 

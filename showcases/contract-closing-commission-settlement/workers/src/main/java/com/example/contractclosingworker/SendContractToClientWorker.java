@@ -3,8 +3,8 @@ package com.example.contractclosingworker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-import org.zenbpm.grpc.JobContext;
-import org.zenbpm.grpc.JobWorker;
+import org.pbinitiative.zenbpm.grpc.JobContext;
+import org.pbinitiative.zenbpm.grpc.JobWorker;
 
 @Component
 public class SendContractToClientWorker {

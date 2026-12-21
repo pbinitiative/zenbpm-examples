@@ -3,9 +3,9 @@
 Deploy the **first-bpmn-process**, run a **worker** (Java or Go) that handles its one service task, and watch an instance execute end to end.
 
 ```
-[Start] --> [Log Greeting] --> [Done]
-                 |
-            log-worker   <- the worker (java/ or go/) in this folder
+[Greeting requested] --> [Log Greeting] --> [Greeting logged]
+                              |
+                         log-worker   <- the worker (java/ or go/) in this folder
 ```
 
 Deploying is done **manually** with `curl` (the tutorial teaches it). The worker is provided in **both Java and Go** — pick one.
@@ -21,13 +21,14 @@ Deploying is done **manually** with `curl` (the tutorial teaches it). The worker
 ## Prerequisites
 
 - The engine running — from the [`getting-started/`](../) folder run `docker compose up -d` (see [01-run-the-engine](../01-run-the-engine/))
-- For the Java worker: Java 17+ and Maven — **or** for the Go worker: Go 1.22+
+- For the Java worker: Java 17+ and Maven — **or** for the Go worker: Go 1.27.3+ (by default, Go 1.21 and newer download it automatically)
 
 ## 1. Deploy the process (manual)
 
 ```bash
 curl -X POST http://localhost:8080/v1/process-definitions \
-  -F "resource=@first-bpmn-process.bpmn"
+  -H "Content-Type: application/octet-stream" \
+  --data-binary @first-bpmn-process.bpmn
 ```
 
 Note the returned `processDefinitionKey`.
@@ -45,7 +46,7 @@ cd java
 mvn spring-boot:run
 ```
 
-> `java/pom.xml` uses `org.pbinitiative.zenbpm:zenbpm-spring-boot-starter:1.4.0` (the client version tracks the engine version) plus `grpc-netty-shaded` for the worker transport.
+> `java/pom.xml` uses `org.pbinitiative.zenbpm:zenbpm-spring-boot-starter:1.11.0` (the client version tracks the engine version) plus `grpc-netty-shaded` for the worker transport.
 
 **Go**
 

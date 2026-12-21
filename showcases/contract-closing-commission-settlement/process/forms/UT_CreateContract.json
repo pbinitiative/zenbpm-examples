@@ -72,7 +72,8 @@
         { "label": "Net 60",          "value": "net60"      },
         { "label": "Net 90",          "value": "net90"      },
         { "label": "Milestone-based", "value": "milestone"  }
-      ]
+      ],
+      "validate": { "required": true }
     },
     {
       "type": "textarea",

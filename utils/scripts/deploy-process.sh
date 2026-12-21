@@ -21,7 +21,8 @@ fi
 echo "Deploying $BPMN_FILE to $SERVER_URL ..."
 
 curl -s -X POST "${SERVER_URL}/v1/process-definitions" \
-  -F "resource=@${BPMN_FILE}" | tee /dev/stderr | python3 -m json.tool 2>/dev/null || true
+  -H "Content-Type: application/octet-stream" \
+  --data-binary "@${BPMN_FILE}" | tee /dev/stderr | python3 -m json.tool 2>/dev/null || true
 
 echo ""
 echo "Done."

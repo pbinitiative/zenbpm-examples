@@ -79,8 +79,8 @@ To add a new worker: create a directory under `workers/workers/`, implement the 
 
 ## Platform
 
-- **ZenBPM Engine** — `ghcr.io/pbinitiative/zenbpm:latest` (REST on :8080, gRPC on :9090)
-- **ZenBPM UI** — `ghcr.io/pbinitiative/zenbpm-ui:latest` (http://localhost:9000)
+- **ZenBPM Engine** — `ghcr.io/pbinitiative/zenbpm:v1.11.0` (REST on :8080, gRPC on :9090)
+- **ZenBPM UI** — `ghcr.io/pbinitiative/zenbpm-ui:v1.11.0` (http://localhost:9000)
 
 ### Building from Source
 
@@ -99,7 +99,7 @@ conn, _ := grpc.NewClient("localhost:9090", grpc.WithTransportCredentials(insecu
 client := zenclient.NewGrpc(conn)
 
 client.RegisterWorker(ctx, "my-worker-1", func(ctx context.Context, job *proto.WaitingJob) (map[string]any, *zenclient.WorkerError) {
-    // Read variables from job.GetVariables()
+    // Read variables from job.GetInputVariables() (JSON)
     // Do work
     // Return output variables
     return map[string]any{"result": "done"}, nil

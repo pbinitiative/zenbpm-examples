@@ -1,20 +1,20 @@
 module zenbpm-workers
 
-go 1.25
+go 1.27.3
 
 require (
-	github.com/pbinitiative/zenbpm v0.3.9
+	github.com/pbinitiative/zenbpm v1.11.0
 	github.com/sashabaranov/go-openai v1.17.9
-	google.golang.org/grpc v1.72.1
+	google.golang.org/grpc v1.85.0
 )
 
 require (
 	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/oapi-codegen/runtime v1.1.1 // indirect
-	golang.org/x/net v0.40.0 // indirect
-	golang.org/x/sys v0.33.0 // indirect
-	golang.org/x/text v0.25.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20250519155744-55703ea1f237 // indirect
-	google.golang.org/protobuf v1.36.6 // indirect
+	github.com/oapi-codegen/runtime v1.9.1 // indirect
+	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
+	google.golang.org/protobuf v1.36.12 // indirect
 )

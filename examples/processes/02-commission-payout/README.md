@@ -17,11 +17,14 @@ Adapted from the [zenbpm-workshop-workers](https://github.com/pbinitiative/zenbp
 [Commission Request] --> [Fill Request Form] --> [AI Pre-Check] --> <AI OK?>
                               ^                                       |
                               |--- No (NOT_OK) -----------------------|
-                              |
-                              Yes (OK)
-                              |
-                              v
-                        [Approval] --> [Send Payment] --> [Done]
+                                                                      |
+                                                                   Yes (OK)
+                                                                      v
+[Done] <-- [Send Payment] <-- Yes -- <Payout Approved?> <-- [Approve Payout]
+                                              |
+                                             No
+                                              v
+                                     [Request Rejected]
 ```
 
 The BPMN process is in Czech (it models a Czech business scenario):
@@ -29,19 +32,21 @@ The BPMN process is in Czech (it models a Czech business scenario):
 | Czech Name | English | Type |
 |---|---|---|
 | Požadavek na vyplacení provize | Commission payout request | Start Event |
-| Vyplnění žádosti | Fill request form | User Task |
-| Provedení AI předkontroly | AI pre-check | Service Task (`openai-connector`) |
+| Vyplnit žádost | Fill request form | User Task |
+| Provést AI předkontrolu | Run AI pre-check | Service Task (`openai-connector`) |
 | AI kontrola OK? | AI check OK? | Exclusive Gateway |
-| Schválení | Approval | User Task |
-| Odeslání platby | Send payment | Service Task (`log-worker`) |
+| Schválit výplatu provize | Approve commission payout | User Task |
+| Výplata schválena? | Payout approved? | Exclusive Gateway |
+| Odeslat platbu | Send payment | Service Task (`log-worker`) |
 | Provize zpracována | Commission processed | End Event |
+| Žádost zamítnuta | Request rejected | End Event |
 
 ## Workers Used
 
 | Worker | Job Type | Description |
 |--------|----------|-------------|
-| [log-worker](../../workers/log-worker/) | `log-worker` | Logs the payment amount (placeholder for actual payment) |
-| [openai-connector](../../workers/openai-connector/) | `openai-connector` | Validates the payout via GPT-4o-mini |
+| [log-worker](../../workers/workers/log/) | `log-worker` | Logs the payment amount (placeholder for actual payment) |
+| [openai-connector](../../workers/workers/openai/) | `openai-connector` | Validates the payout via GPT-4o-mini |
 
 ## Run
 
@@ -67,7 +72,7 @@ curl -X POST http://localhost:8080/v1/process-instances \
   }'
 ```
 
-4. Open the UI at http://localhost:9000 to interact with user tasks (fill the form, approve the payout).
+4. Open the UI at http://localhost:9000 to interact with user tasks (fill the form, then approve or reject the payout).
 
 ## Test Data
 

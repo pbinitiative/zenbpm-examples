@@ -7,7 +7,6 @@ The engine is defined in the shared [`compose.yaml`](../compose.yaml) at the roo
 ## Start
 
 ```bash
-cd ..            # into getting-started/, where compose.yaml lives
 docker compose up -d
 ```
 

@@ -3,11 +3,11 @@
 Some steps wait for a **person**, not a worker. This chapter runs a one-step approval process and drives the human task over REST — no worker to write, because *you* are the one completing it.
 
 ```
-[Request received] --> (Approve request) --> [Done]
+[Request received] --> (Approve request) --> [Request decided]
                             user task
 ```
 
-A **user task** surfaces at the engine as a job of type `user-task`. You list it, assign it, and complete it with a decision. In a real system your application (or the UI) makes these same calls on a person's behalf.
+A **user task** surfaces at the engine as a job of type `user-task-type`. You list it, assign it, and complete it with a decision. In a real system your application (or the UI) makes these same calls on a person's behalf.
 
 ## Files
 
@@ -26,7 +26,8 @@ There is no `java/` or `go/` folder here: a user task has no worker. The Java an
 
 ```bash
 curl -X POST http://localhost:8080/v1/process-definitions \
-  -F "resource=@approval-process.bpmn"
+  -H "Content-Type: application/octet-stream" \
+  --data-binary @approval-process.bpmn
 ```
 
 Note the returned `processDefinitionKey`.
@@ -44,7 +45,7 @@ The instance starts and **parks at the user task** — it will wait for a person
 ## 3. Find the pending task
 
 ```bash
-curl "http://localhost:8080/v1/jobs?jobType=user-task&state=active"
+curl "http://localhost:8080/v1/jobs?jobType=user-task-type&state=active"
 ```
 
 Note the job `key`.

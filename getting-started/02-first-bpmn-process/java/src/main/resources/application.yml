@@ -4,3 +4,15 @@ zenbpm:
   grpcPort: 9090
   grpcPlaintext: true      # local/dev only; use TLS in production
   jobWorkerEnabled: true   # connect and register @JobWorker beans on startup
+
+# There is no web server here, so tell Spring to keep the app running while the
+# worker waits for jobs; otherwise it exits shortly after startup.
+spring:
+  main:
+    keep-alive: true
+
+# The tutorial runs no telemetry collector; without this the worker keeps logging
+# export errors.
+otel:
+  sdk:
+    disabled: true

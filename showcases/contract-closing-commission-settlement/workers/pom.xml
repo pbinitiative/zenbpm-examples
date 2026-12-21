@@ -12,7 +12,7 @@
     <properties>
         <java.version>21</java.version>
         <spring.boot.version>4.0.4</spring.boot.version>
-        <zenbpm-java-client.version>v0.3.9</zenbpm-java-client.version>
+        <zenbpm-java-client.version>1.11.0</zenbpm-java-client.version>
         <opentelemetry.version>1.58.0</opentelemetry.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
@@ -53,7 +53,7 @@
         </dependency>
 
         <dependency>
-            <groupId>org.zenbpm</groupId>
+            <groupId>org.pbinitiative.zenbpm</groupId>
             <artifactId>zenbpm-spring-boot-starter</artifactId>
             <version>${zenbpm-java-client.version}</version>
         </dependency>
@@ -64,13 +64,6 @@
             <version>1.78.0</version>
         </dependency>
     </dependencies>
-
-    <repositories>
-        <repository>
-            <id>github-zenbpm-java-client</id>
-            <url>https://maven.pkg.github.com/pbinitiative/zenbpm-java-client</url>
-        </repository>
-    </repositories>
 
     <build>
         <plugins>

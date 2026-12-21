@@ -5,7 +5,7 @@
 
 services:
   zenbpm:
-    image: ghcr.io/pbinitiative/zenbpm:v1.6.0
+    image: ghcr.io/pbinitiative/zenbpm:v1.11.0
     environment:
       - CONFIG_FILE=/var/zenbpm/zen-conf.yaml
     volumes:
@@ -21,7 +21,7 @@ services:
       start_period: 10s
 
   zenbpm-ui:
-    image: ghcr.io/pbinitiative/zenbpm-ui:v1.6.0
+    image: ghcr.io/pbinitiative/zenbpm-ui:v1.11.0
     ports:
       - "9000:80"
     depends_on:
@@ -42,7 +42,9 @@ services:
         for f in /examples/processes/*/*.bpmn; do
           [ -f "$$f" ] || continue
           echo "  -> $$f"
-          curl -sfS -X POST http://zenbpm:8080/v1/process-definitions -F "resource=@$$f"
+          curl -sfS -X POST http://zenbpm:8080/v1/process-definitions \
+            -H "Content-Type: application/octet-stream" \
+            --data-binary "@$$f"
           echo ""
         done
         echo "All processes deployed."
