@@ -26,7 +26,7 @@ func main() {
 	zen := zenclient.NewGrpc(conn)
 
 	// Subscribe to "log-worker" jobs.
-	zen.RegisterWorker(context.Background(), "first-bpmn-process-worker",
+	_, err = zen.RegisterWorker(context.Background(), "first-bpmn-process-worker",
 		func(ctx context.Context, job *proto.WaitingJob) (map[string]any, *zenclient.WorkerError) {
 			var vars map[string]any // input variables arrive as JSON
 			if err := json.Unmarshal(job.GetInputVariables(), &vars); err != nil {
@@ -37,6 +37,9 @@ func main() {
 		},
 		"log-worker",
 	)
+	if err != nil {
+		panic(err) // for example, the engine is not running
+	}
 
 	select {} // keep the worker running
 }

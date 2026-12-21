@@ -1,5 +1,6 @@
 package eu.bpm4.portal.task;
 
+import eu.bpm4.portal.config.PortalProperties;
 import eu.bpm4.portal.task.model.TaskDto;
 import eu.bpm4.portal.zenbpm.ZenBpmClient;
 import eu.bpm4.portal.zenbpm.model.JobResponse;
@@ -31,6 +32,7 @@ public class TaskService {
     private static final Logger log = LoggerFactory.getLogger(TaskService.class);
 
     private final ZenBpmClient zenBpmClient;
+    private final PortalProperties portalProperties;
 
     /**
      * Directory to scan for form JSON files.
@@ -51,8 +53,9 @@ public class TaskService {
      */
     private final Map<String, String> formsByElementId;
 
-    public TaskService(ZenBpmClient zenBpmClient) {
+    public TaskService(ZenBpmClient zenBpmClient, PortalProperties portalProperties) {
         this.zenBpmClient = zenBpmClient;
+        this.portalProperties = portalProperties;
         this.formsByElementId = new HashMap<>();
     }
 
@@ -84,31 +87,21 @@ public class TaskService {
     }
 
     public List<TaskDto> getActiveTasks() {
-        List<JobResponse> jobs = zenBpmClient.fetchActiveTasks();
-        if (jobs.isEmpty()) {
+        List<JobResponse> allJobs = zenBpmClient.fetchActiveTasks();
+        if (allJobs.isEmpty()) {
             return Collections.emptyList();
         }
 
-        // Collect unique processInstanceKeys and resolve processDefinitionKeys
-        Map<String, String> instanceKeyToDefinitionKey = new HashMap<>();
-        jobs.stream()
-                .map(JobResponse::getProcessInstanceKey)
-                .filter(k -> k != null)
-                .distinct()
-                .forEach(instanceKey -> {
-                    try {
-                        ProcessInstanceResponse instance = zenBpmClient.fetchProcessInstance(instanceKey);
-                        if (instance != null && instance.getProcessDefinitionKey() != null) {
-                            instanceKeyToDefinitionKey.put(instanceKey, instance.getProcessDefinitionKey());
-                        }
-                    } catch (Exception e) {
-                        log.warn("Could not fetch process instance {}: {}", instanceKey, e.getMessage());
-                    }
-                });
+        // The engine lists the user tasks of every process. Keep only those of the portal's own process.
+        Map<String, String> instanceKeyToDefinitionKey = zenBpmClient
+                .fetchActiveProcessInstances(portalProperties.getProcess().getDefaultKey()).stream()
+                .collect(Collectors.toMap(ProcessInstanceResponse::getKey, ProcessInstanceResponse::getProcessDefinitionKey));
+        List<JobResponse> jobs = allJobs.stream()
+                .filter(job -> instanceKeyToDefinitionKey.containsKey(job.getProcessInstanceKey()))
+                .toList();
 
         // Collect unique processDefinitionKeys and resolve BPMN element name maps
         Map<String, Map<String, String>> definitionKeyToNameMap = instanceKeyToDefinitionKey.values().stream()
-                .filter(k -> k != null)
                 .distinct()
                 .collect(Collectors.toMap(
                         defKey -> defKey,

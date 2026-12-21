@@ -52,7 +52,6 @@ mvn spring-boot:run
 
 ```bash
 cd go
-go mod tidy
 go run .
 ```
 

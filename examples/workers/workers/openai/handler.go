@@ -1,6 +1,7 @@
 package openai
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -25,8 +26,11 @@ func (w *Worker) Handler(ctx context.Context, job *proto.WaitingJob) (map[string
 	jobKey := job.GetKey()
 	log.Printf("[openai-connector] Received job %d", jobKey)
 
+	// Keep numbers exactly as sent: decoded as float64, 1000000 would reach the prompt as 1e+06.
 	variables := map[string]any{}
-	if err := json.Unmarshal(job.InputVariables, &variables); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(job.InputVariables))
+	decoder.UseNumber()
+	if err := decoder.Decode(&variables); err != nil {
 		return nil, &zenclient.WorkerError{
 			Err:       fmt.Errorf("failed to unmarshal variables: %w", err),
 			ErrorCode: "PARSE_ERROR",

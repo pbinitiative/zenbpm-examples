@@ -12,6 +12,18 @@ import java.util.List;
 public class PartitionedResponse<T> {
 
     private List<Partition<T>> partitions;
+    private int totalCount;
+
+    /** The items of all partitions on this page. */
+    public List<T> allItems() {
+        if (partitions == null) {
+            return List.of();
+        }
+        return partitions.stream()
+                .filter(p -> p.getItems() != null)
+                .flatMap(p -> p.getItems().stream())
+                .toList();
+    }
 
     @Getter
     @Setter
