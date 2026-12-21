@@ -10,6 +10,8 @@ The engine is defined in the shared [`compose.yaml`](../compose.yaml) at the roo
 docker compose up -d
 ```
 
+If this fails because a port is already allocated, another stack from this repository is probably running. Stop it first with `docker compose down` in its folder.
+
 The engine exposes two APIs:
 
 | Address | Protocol | Used for |
@@ -38,5 +40,7 @@ Then open http://localhost:9000.
 ```bash
 docker compose down
 ```
+
+If you started the web UI, use `docker compose --profile ui down` instead. Otherwise the UI keeps running.
 
 Engine state is kept in a named volume, so it survives a restart. Use `docker compose down -v` to wipe it.

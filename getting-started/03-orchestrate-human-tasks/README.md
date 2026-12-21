@@ -20,7 +20,7 @@ There is no `java/` or `go/` folder here: a user task has no worker. The Java an
 ## Prerequisites
 
 - The engine running — from the [`getting-started/`](../) folder run `docker compose up -d` (see [01-run-the-engine](../01-run-the-engine/))
-- `curl`
+- `curl` — on Windows, run the commands from Git Bash or WSL, because they use Bash syntax
 
 ## 1. Deploy the process (manual)
 

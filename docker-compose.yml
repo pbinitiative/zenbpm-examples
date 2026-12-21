@@ -1,7 +1,8 @@
-# Start everything:
+# Start the platform:
 #   docker compose up -d
 #
-# This starts the platform, deploys all BPMN processes, and runs the workers.
+# This starts the engine and the UI with nothing deployed. The Getting Started guide, the
+# examples and the showcases have their own compose files in their folders.
 
 services:
   zenbpm:
@@ -24,39 +25,6 @@ services:
     image: ghcr.io/pbinitiative/zenbpm-ui:v1.11.0
     ports:
       - "9000:80"
-    depends_on:
-      zenbpm:
-        condition: service_healthy
-
-  deploy:
-    image: curlimages/curl:latest
-    depends_on:
-      zenbpm:
-        condition: service_healthy
-    volumes:
-      - ./examples:/examples:ro
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        set -e
-        echo "Waiting for the engine to be ready..."
-        curl -sfS --retry 20 --retry-delay 3 --retry-connrefused http://zenbpm:8080/v1/process-definitions > /dev/null
-        echo "Deploying all BPMN processes..."
-        for f in /examples/processes/*/*.bpmn; do
-          [ -f "$$f" ] || continue
-          echo "  -> $$f"
-          curl -sS --fail-with-body -X POST http://zenbpm:8080/v1/process-definitions \
-            -H "Content-Type: application/octet-stream" \
-            --data-binary "@$$f"
-          echo ""
-        done
-        echo "All processes deployed."
-
-  workers:
-    build: ./examples/workers
-    environment:
-      ZENBPM_GRPC_ADDR: zenbpm:9090
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
     depends_on:
       zenbpm:
         condition: service_healthy

@@ -22,11 +22,13 @@ The service task uses an input mapping to set `log = "Hello, World!"` and create
 ## Run
 
 ```bash
-# From the repository root
+# From the examples/ folder
 docker compose up -d
 ```
 
 ## Start a Process Instance
+
+> **Windows:** run the commands from Git Bash or WSL, because they use Bash syntax.
 
 Use the `processDefinitionKey` from the deploy logs:
 

@@ -53,10 +53,10 @@ func (w *Worker) Handler(ctx context.Context, job *proto.WaitingJob) (map[string
 		}
 	}
 
-	prompt := "Podmínky pro ok:\n" + okConditions +
-		". Zkontroluj vše co zadal uživatel a pokud není jakákoliv z podmínek splněna pak NOT_OK." +
-		" Vždy vracej pouze validní JSON v následujícím formátu:" +
-		" {\"decision\": \"<OK nebo NOT_OK>\", \"reason\": \"<Vysvětlit proč OK nebo NOT_OK>\"}\n"
+	prompt := "Conditions for OK:\n" + okConditions +
+		". Check everything the user entered. If any of the conditions is not met, the decision is NOT_OK." +
+		" Always return only valid JSON in the following format:" +
+		" {\"decision\": \"<OK or NOT_OK>\", \"reason\": \"<Explain why OK or NOT_OK>\"}\n"
 
 	result, err := w.service.ProcessWithTemplate(ctx, prompt, variables)
 	if err != nil {

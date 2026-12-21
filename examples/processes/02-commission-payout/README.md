@@ -1,6 +1,6 @@
 # Process 02: Commission Payout
 
-A Czech commission payout approval process ("Výplata obchodní provize") that demonstrates AI-assisted pre-validation using OpenAI and user tasks for manual approval.
+A commission payout approval process that demonstrates AI-assisted pre-validation using OpenAI and user tasks for manual approval.
 
 Adapted from the [zenbpm-workshop-workers](https://github.com/pbinitiative/zenbpm-workshop-workers).
 
@@ -14,12 +14,12 @@ Adapted from the [zenbpm-workshop-workers](https://github.com/pbinitiative/zenbp
 ## Process Flow
 
 ```
-[Commission Request] --> [Fill Request Form] --> [AI Pre-Check] --> <AI OK?>
-                              ^                                       |
-                              |--- No (NOT_OK) -----------------------|
-                                                                      |
-                                                                   Yes (OK)
-                                                                      v
+[Commission Request] --> [Fill In Request Form] --> [AI Pre-Check] --> <AI OK?>
+                               ^                                          |
+                               |--- No (NOT_OK) --------------------------|
+                                                                          |
+                                                                       Yes (OK)
+                                                                          v
 [Done] <-- [Send Payment] <-- Yes -- <Payout Approved?> <-- [Approve Payout]
                                               |
                                              No
@@ -27,19 +27,19 @@ Adapted from the [zenbpm-workshop-workers](https://github.com/pbinitiative/zenbp
                                      [Request Rejected]
 ```
 
-The BPMN process is in Czech (it models a Czech business scenario):
+The elements in the BPMN process:
 
-| Czech Name | English | Type |
-|---|---|---|
-| Požadavek na vyplacení provize | Commission payout request | Start Event |
-| Vyplnit žádost | Fill request form | User Task |
-| Provést AI předkontrolu | Run AI pre-check | Service Task (`openai-connector`) |
-| AI kontrola OK? | AI check OK? | Exclusive Gateway |
-| Schválit výplatu provize | Approve commission payout | User Task |
-| Výplata schválena? | Payout approved? | Exclusive Gateway |
-| Odeslat platbu | Send payment | Service Task (`log-worker`) |
-| Provize zpracována | Commission processed | End Event |
-| Žádost zamítnuta | Request rejected | End Event |
+| Name | Type |
+|---|---|
+| Commission payout requested | Start Event |
+| Fill in request form | User Task |
+| Run AI pre-check | Service Task (`openai-connector`) |
+| AI check OK? | Exclusive Gateway |
+| Approve commission payout | User Task |
+| Payout approved? | Exclusive Gateway |
+| Send payment | Service Task (`log-worker`) |
+| Commission processed | End Event |
+| Request rejected | End Event |
 
 ## Workers Used
 
@@ -50,13 +50,15 @@ The BPMN process is in Czech (it models a Czech business scenario):
 
 ## Run
 
+> **Windows:** run the commands from Git Bash or WSL, because they use Bash syntax.
+
 1. Set your OpenAI API key:
 
 ```bash
 export OPENAI_API_KEY=sk-your-key-here
 ```
 
-2. Start everything (process is deployed automatically):
+2. Start everything from the [`examples/`](../../) folder (the process is deployed automatically):
 
 ```bash
 docker compose up -d

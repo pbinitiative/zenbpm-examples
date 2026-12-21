@@ -21,6 +21,7 @@ Deploying is done **manually** with `curl` (the tutorial teaches it). The worker
 ## Prerequisites
 
 - The engine running — from the [`getting-started/`](../) folder run `docker compose up -d` (see [01-run-the-engine](../01-run-the-engine/))
+- `curl` — on Windows, run the commands from Git Bash or WSL, because they use Bash syntax
 - For the Java worker: Java 17+ and Maven — **or** for the Go worker: Go 1.27.3+ (by default, Go 1.21 and newer download it automatically)
 
 ## 1. Deploy the process (manual)

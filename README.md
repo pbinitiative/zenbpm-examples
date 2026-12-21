@@ -4,15 +4,24 @@ Examples and showcases for the [ZenBPM](https://github.com/pbinitiative/zenbpm) 
 
 ## Quick Start
 
+New to ZenBPM? Follow the [Getting Started guide](getting-started/). It begins with an empty engine and takes you through your first processes step by step.
+
+To try the ready-made examples:
+
 ```bash
+cd examples
 docker compose up -d
 ```
 
-This starts the platform, deploys all BPMN processes, and runs the workers. Open http://localhost:9000 to explore.
+This starts the platform, deploys all example processes, and runs the workers. Open http://localhost:9000 to explore.
+
+To start only the platform, with nothing deployed, run `docker compose up -d` in the repository root instead. All stacks in this repository use the same ports, so stop one with `docker compose down` in its folder before you start another.
 
 ## Start a Process Instance
 
-Check the deploy logs for process definition keys:
+> **Windows:** run the commands from Git Bash or WSL, because they use Bash syntax.
+
+With the examples running, check the deploy logs for process definition keys (in the `examples/` folder):
 
 ```bash
 docker compose logs deploy
@@ -36,11 +45,13 @@ docker compose logs workers
 
 ```
 zenbpm-examples/
-├── docker-compose.yml              # Platform + deploy + workers
+├── docker-compose.yml              # Platform only (engine + UI)
 ├── docker-compose.build.yml        # Override: build from local source
+├── getting-started/                # Step-by-step guide with its own engine
 ├── utils/
 │   └── scripts/deploy-process.sh   # Deploy a BPMN file via REST API
 ├── examples/
+│   ├── docker-compose.yml          # Platform + example processes + workers
 │   ├── processes/                  # BPMN processes (each with README)
 │   │   ├── 01-hello-world/
 │   │   └── 02-commission-payout/
