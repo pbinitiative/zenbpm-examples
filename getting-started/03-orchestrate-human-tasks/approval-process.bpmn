@@ -12,6 +12,7 @@
     <bpmn:userTask id="Activity_1dyxkwc" name="Approve Request">
       <bpmn:extensionElements>
         <zenbpm:ioMapping>
+          <zenbpm:input source="=&#34;{\&#34;schemaVersion\&#34;:12,\&#34;type\&#34;:\&#34;default\&#34;,\&#34;id\&#34;:\&#34;approveRequest\&#34;,\&#34;components\&#34;:[{\&#34;type\&#34;:\&#34;text\&#34;,\&#34;id\&#34;:\&#34;instructions\&#34;,\&#34;text\&#34;:\&#34;Review the request and decide whether to approve it.\&#34;},{\&#34;type\&#34;:\&#34;checkbox\&#34;,\&#34;id\&#34;:\&#34;approved\&#34;,\&#34;key\&#34;:\&#34;approved\&#34;,\&#34;label\&#34;:\&#34;I approve this request\&#34;}]}&#34;" target="ZEN_FORM" />
           <zenbpm:output source="=approved" target="approved" />
         </zenbpm:ioMapping>
       </bpmn:extensionElements>
