@@ -14,6 +14,8 @@ public class WebClientConfig {
         return WebClient.builder()
                 .baseUrl(props.getBaseUrl())
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                // Tasks carry their variables and forms, so a page of them can exceed the default limit of 256 KB
+                .codecs(configurer -> configurer.defaultCodecs().maxInMemorySize(16 * 1024 * 1024))
                 // TODO: add Authorization header here when ZenBPM auth is enabled
                 .build();
     }

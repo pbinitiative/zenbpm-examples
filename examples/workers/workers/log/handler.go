@@ -15,7 +15,7 @@ func Handler(ctx context.Context, job *proto.WaitingJob) (map[string]any, *zencl
 	jobKey := job.GetKey()
 
 	variables := map[string]interface{}{}
-	if err := json.Unmarshal(job.Variables, &variables); err != nil {
+	if err := json.Unmarshal(job.InputVariables, &variables); err != nil {
 		return nil, &zenclient.WorkerError{
 			Err:       fmt.Errorf("failed to unmarshal variables: %w", err),
 			ErrorCode: "PARSE_ERROR",

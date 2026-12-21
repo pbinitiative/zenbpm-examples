@@ -19,7 +19,7 @@
   <properties>
     <java.version>17</java.version>
     <!-- ZenBPM Java client (on Maven Central); version tracks the engine version. -->
-    <zenbpm.version>1.4.0</zenbpm.version>
+    <zenbpm.version>1.11.0</zenbpm.version>
     <opentelemetry.version>1.58.0</opentelemetry.version>
   </properties>
 

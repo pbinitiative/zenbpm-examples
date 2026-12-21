@@ -5,7 +5,7 @@
       <bpmn:outgoing>Flow_1unjgas</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_1unjgas" sourceRef="StartEvent_1" targetRef="Activity_1dyxkwc" />
-    <bpmn:endEvent id="Event_10w6z1z" name="Done">
+    <bpmn:endEvent id="Event_10w6z1z" name="Request decided">
       <bpmn:incoming>Flow_0nbgcxa</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_0nbgcxa" sourceRef="Activity_1dyxkwc" targetRef="Event_10w6z1z" />
@@ -13,6 +13,7 @@
       <bpmn:extensionElements>
         <zenbpm:ioMapping>
           <zenbpm:input source="=&#34;{\&#34;schemaVersion\&#34;:12,\&#34;type\&#34;:\&#34;default\&#34;,\&#34;id\&#34;:\&#34;approveRequest\&#34;,\&#34;components\&#34;:[{\&#34;type\&#34;:\&#34;text\&#34;,\&#34;id\&#34;:\&#34;instructions\&#34;,\&#34;text\&#34;:\&#34;Review the request and decide whether to approve it.\&#34;},{\&#34;type\&#34;:\&#34;checkbox\&#34;,\&#34;id\&#34;:\&#34;approved\&#34;,\&#34;key\&#34;:\&#34;approved\&#34;,\&#34;label\&#34;:\&#34;I approve this request\&#34;}]}&#34;" target="ZEN_FORM" />
+          <zenbpm:output source="=approved" target="approved" />
         </zenbpm:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1unjgas</bpmn:incoming>
@@ -30,7 +31,7 @@
       <bpmndi:BPMNShape id="Event_10w6z1z_di" bpmnElement="Event_10w6z1z">
         <dc:Bounds x="412" y="102" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="417" y="145" width="27" height="14" />
+          <dc:Bounds x="383" y="145" width="94" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0cto8us_di" bpmnElement="Activity_1dyxkwc">

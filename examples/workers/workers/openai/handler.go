@@ -1,6 +1,7 @@
 package openai
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -25,8 +26,11 @@ func (w *Worker) Handler(ctx context.Context, job *proto.WaitingJob) (map[string
 	jobKey := job.GetKey()
 	log.Printf("[openai-connector] Received job %d", jobKey)
 
+	// Keep numbers exactly as sent: decoded as float64, 1000000 would reach the prompt as 1e+06.
 	variables := map[string]any{}
-	if err := json.Unmarshal(job.Variables, &variables); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(job.InputVariables))
+	decoder.UseNumber()
+	if err := decoder.Decode(&variables); err != nil {
 		return nil, &zenclient.WorkerError{
 			Err:       fmt.Errorf("failed to unmarshal variables: %w", err),
 			ErrorCode: "PARSE_ERROR",
@@ -49,10 +53,10 @@ func (w *Worker) Handler(ctx context.Context, job *proto.WaitingJob) (map[string
 		}
 	}
 
-	prompt := "Podmínky pro ok:\n" + okConditions +
-		". Zkontroluj vše co zadal uživatel a pokud není jakákoliv z podmínek splněna pak NOT_OK." +
-		" Vždy vracej pouze validní JSON v následujícím formátu:" +
-		" {\"decision\": \"<OK nebo NOT_OK>\", \"reason\": \"<Vysvětlit proč OK nebo NOT_OK>\"}\n"
+	prompt := "Conditions for OK:\n" + okConditions +
+		". Check everything the user entered. If any of the conditions is not met, the decision is NOT_OK." +
+		" Always return only valid JSON in the following format:" +
+		" {\"decision\": \"<OK or NOT_OK>\", \"reason\": \"<Explain why OK or NOT_OK>\"}\n"
 
 	result, err := w.service.ProcessWithTemplate(ctx, prompt, variables)
 	if err != nil {

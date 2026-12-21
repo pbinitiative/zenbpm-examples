@@ -12,15 +12,15 @@ The engine is defined once in [`compose.yaml`](compose.yaml) at the root of this
 
 ## How the pieces fit
 
-- **The engine** runs from `01-run-the-engine/` and is shared by every chapter. Start it once.
+- **The engine** runs from this folder and is shared by every chapter. Start it once.
 - **Processes** (`.bpmn`) are deployed **manually** with `curl` in each chapter — deploying is a step the tutorial teaches, so it is never automated here.
 - **Workers** are small programs *you* run. They connect to the engine over gRPC and carry out service tasks. Chapter 02 ships one in both Java and Go.
 
 ## Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/) with Compose
-- `curl`
-- For the worker: [Java](https://adoptium.net/) 17+ and [Maven](https://maven.apache.org/), **or** [Go](https://go.dev/dl/) 1.22+
+- `curl` — on Windows, run the commands from Git Bash or WSL, because they use Bash syntax
+- For the worker: [Java](https://adoptium.net/) 17+ and [Maven](https://maven.apache.org/), **or** [Go](https://go.dev/dl/) 1.27.3+
 
 ## Quick path
 

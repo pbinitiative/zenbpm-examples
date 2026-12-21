@@ -6,7 +6,7 @@ A well-specified commission payout request with a clear business reason and a si
 
 ```json
 {
-  "reason": "Uzavřel jsem obchod v hodnotě 1 000 000 Kč se ziskem 100 000 Kč pro klienta Josefa Nováka.",
+  "reason": "I closed a deal worth 1,000,000 USD with a profit of 100,000 USD for the client John Smith.",
   "amount": 1000000
 }
 ```
@@ -17,7 +17,7 @@ A vague reason with a small amount — the AI pre-check should reject this:
 
 ```json
 {
-  "reason": "Protože si to zasloužím.",
+  "reason": "Because I deserve it.",
   "amount": 10000
 }
 ```

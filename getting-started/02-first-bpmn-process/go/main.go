@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 
 	"github.com/pbinitiative/zenbpm/pkg/zenclient"
@@ -25,13 +26,20 @@ func main() {
 	zen := zenclient.NewGrpc(conn)
 
 	// Subscribe to "log-worker" jobs.
-	zen.RegisterWorker(context.Background(), "first-bpmn-process-worker",
+	_, err = zen.RegisterWorker(context.Background(), "first-bpmn-process-worker",
 		func(ctx context.Context, job *proto.WaitingJob) (map[string]any, *zenclient.WorkerError) {
-			fmt.Printf("[log-worker] %v\n", job.GetVariables()["log"])
+			var vars map[string]any // input variables arrive as JSON
+			if err := json.Unmarshal(job.GetInputVariables(), &vars); err != nil {
+				return nil, &zenclient.WorkerError{Err: err}
+			}
+			fmt.Printf("[log-worker] %v\n", vars["log"])
 			return map[string]any{}, nil // no output variables; job complete
 		},
 		"log-worker",
 	)
+	if err != nil {
+		panic(err) // for example, the engine is not running
+	}
 
 	select {} // keep the worker running
 }

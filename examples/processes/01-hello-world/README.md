@@ -12,9 +12,9 @@ The simplest possible ZenBPM example. A BPMN process with one service task handl
 ## Process
 
 ```
-[Start] --> [Log Greeting] --> [Done]
-                  |
-             log-worker
+[Greeting requested] --> [Log Greeting] --> [Greeting logged]
+                               |
+                          log-worker
 ```
 
 The service task uses an input mapping to set `log = "Hello, World!"` and creates a job of type `log-worker`. The worker picks it up, reads the `log` variable, and prints it.
@@ -22,11 +22,13 @@ The service task uses an input mapping to set `log = "Hello, World!"` and create
 ## Run
 
 ```bash
-# From the repository root
+# From the examples/ folder
 docker compose up -d
 ```
 
 ## Start a Process Instance
+
+> **Windows:** run the commands from Git Bash or WSL, because they use Bash syntax.
 
 Use the `processDefinitionKey` from the deploy logs:
 
