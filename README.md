@@ -48,6 +48,7 @@ zenbpm-examples/
 ├── docker-compose.yml              # Platform only (engine + UI)
 ├── docker-compose.build.yml        # Override: build from local source
 ├── getting-started/                # Step-by-step guide with its own engine
+├── how-to/                         # Code shown in the how-to guides of the docs
 ├── utils/
 │   └── scripts/deploy-process.sh   # Deploy a BPMN file via REST API
 ├── examples/
