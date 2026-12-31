@@ -1,6 +1,6 @@
 # Getting Started
 
-Runnable companion projects for the [Getting Started tutorial](https://zenbpm.pbinitiative.org/tutorials/getting-started). Each folder maps 1:1 to a chapter of the docs.
+Runnable companion projects for the [Getting Started chapters](https://zenbpm.pbinitiative.org/category/getting-started) of the documentation. Each folder maps 1:1 to a chapter of the docs.
 
 The engine is defined once in [`compose.yaml`](compose.yaml) at the root of this track and is shared by every chapter — start it once, from this folder.
 
