@@ -15,8 +15,6 @@
       <bpmn:lane id="Lane_HR" name="HR">
         <bpmn:flowNodeRef>StartEvent_ContractSigned</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_ScheduleFirstDayMeeting</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_NotifyDepartmentHead</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>EndEvent_EscalationSent</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_DeterminePackage</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_PrivilegedAccess</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_AccessSettled</bpmn:flowNodeRef>
@@ -32,7 +30,6 @@
         <bpmn:flowNodeRef>Gateway_DetailsNeeded</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_ProvideDetails</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>BoundaryEvent_Reminder</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>BoundaryEvent_Escalation</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_RemindManager</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>EndEvent_ReminderSent</bpmn:flowNodeRef>
       </bpmn:lane>
@@ -40,7 +37,6 @@
         <bpmn:flowNodeRef>Task_ApproveAccess</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_AccessApproved</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_CreateAccounts</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_OrderEquipment</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_SetUpWorkstation</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Facilities" name="Facilities">
@@ -81,12 +77,6 @@
         <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P2D</bpmn:timeDuration>
       </bpmn:timerEventDefinition>
     </bpmn:boundaryEvent>
-    <bpmn:boundaryEvent id="BoundaryEvent_Escalation" name="After 5 days" cancelActivity="false" attachedToRef="Task_ProvideDetails">
-      <bpmn:outgoing>Flow_ToNotifyDepartmentHead</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="TimerEventDefinition_Escalation">
-        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P5D</bpmn:timeDuration>
-      </bpmn:timerEventDefinition>
-    </bpmn:boundaryEvent>
     <bpmn:serviceTask id="Task_RemindManager" name="Remind hiring manager">
       <bpmn:extensionElements>
         <zenbpm:taskDefinition type="send-reminder" retries="3" />
@@ -96,16 +86,6 @@
     </bpmn:serviceTask>
     <bpmn:endEvent id="EndEvent_ReminderSent" name="Reminder sent">
       <bpmn:incoming>Flow_ToReminderSent</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:serviceTask id="Task_NotifyDepartmentHead" name="Notify department head">
-      <bpmn:extensionElements>
-        <zenbpm:taskDefinition type="notify-department-head" retries="3" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_ToNotifyDepartmentHead</bpmn:incoming>
-      <bpmn:outgoing>Flow_ToEscalationSent</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:endEvent id="EndEvent_EscalationSent" name="Department head notified">
-      <bpmn:incoming>Flow_ToEscalationSent</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:businessRuleTask id="Task_DeterminePackage" name="Determine onboarding package">
       <bpmn:extensionElements>
@@ -164,17 +144,6 @@
         </zenbpm:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_ToCreateAccounts</bpmn:incoming>
-      <bpmn:outgoing>Flow_ToOrderEquipment</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="Task_OrderEquipment" name="Order equipment">
-      <bpmn:extensionElements>
-        <zenbpm:taskDefinition type="order-equipment" retries="3" />
-        <zenbpm:ioMapping>
-          <zenbpm:input source="=employee" target="employee" />
-          <zenbpm:input source="=package.equipment" target="equipment" />
-        </zenbpm:ioMapping>
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_ToOrderEquipment</bpmn:incoming>
       <bpmn:outgoing>Flow_ToSetUpWorkstation</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:userTask id="Task_SetUpWorkstation" name="Set up workstation">
@@ -236,8 +205,6 @@
     <bpmn:sequenceFlow id="Flow_ToProvideDetails" sourceRef="Gateway_DetailsNeeded" targetRef="Task_ProvideDetails" />
     <bpmn:sequenceFlow id="Flow_ToRemindManager" sourceRef="BoundaryEvent_Reminder" targetRef="Task_RemindManager" />
     <bpmn:sequenceFlow id="Flow_ToReminderSent" sourceRef="Task_RemindManager" targetRef="EndEvent_ReminderSent" />
-    <bpmn:sequenceFlow id="Flow_ToNotifyDepartmentHead" sourceRef="BoundaryEvent_Escalation" targetRef="Task_NotifyDepartmentHead" />
-    <bpmn:sequenceFlow id="Flow_ToEscalationSent" sourceRef="Task_NotifyDepartmentHead" targetRef="EndEvent_EscalationSent" />
     <bpmn:sequenceFlow id="Flow_ToDeterminePackage" sourceRef="Task_ProvideDetails" targetRef="Task_DeterminePackage" />
     <bpmn:sequenceFlow id="Flow_ToPrivilegedAccess" sourceRef="Task_DeterminePackage" targetRef="Gateway_PrivilegedAccess" />
     <bpmn:sequenceFlow id="Flow_PrivilegedAccess" name="Yes" sourceRef="Gateway_PrivilegedAccess" targetRef="Task_ApproveAccess">
@@ -253,8 +220,7 @@
     <bpmn:sequenceFlow id="Flow_ToRegisterPayroll" sourceRef="Gateway_PrepareSplit" targetRef="Task_RegisterPayroll" />
     <bpmn:sequenceFlow id="Flow_HrPrepared" sourceRef="Task_RegisterPayroll" targetRef="Gateway_PrepareJoin" />
     <bpmn:sequenceFlow id="Flow_ToCreateAccounts" sourceRef="Gateway_PrepareSplit" targetRef="Task_CreateAccounts" />
-    <bpmn:sequenceFlow id="Flow_ToOrderEquipment" sourceRef="Task_CreateAccounts" targetRef="Task_OrderEquipment" />
-    <bpmn:sequenceFlow id="Flow_ToSetUpWorkstation" sourceRef="Task_OrderEquipment" targetRef="Task_SetUpWorkstation" />
+    <bpmn:sequenceFlow id="Flow_ToSetUpWorkstation" sourceRef="Task_CreateAccounts" targetRef="Task_SetUpWorkstation" />
     <bpmn:sequenceFlow id="Flow_ItPrepared" sourceRef="Task_SetUpWorkstation" targetRef="Gateway_PrepareJoin" />
     <bpmn:sequenceFlow id="Flow_ToOnSite" sourceRef="Gateway_PrepareSplit" targetRef="Gateway_OnSite" />
     <bpmn:sequenceFlow id="Flow_OnSite" name="Yes" sourceRef="Gateway_OnSite" targetRef="Task_PrepareWorkplace">
@@ -306,12 +272,6 @@
           <dc:Bounds x="340" y="412" width="62" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BoundaryEvent_Escalation_di" bpmnElement="BoundaryEvent_Escalation">
-        <dc:Bounds x="457" y="302" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="492" y="296" width="62" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_RemindManager_di" bpmnElement="Task_RemindManager">
         <dc:Bounds x="480" y="450" width="100" height="80" />
       </bpmndi:BPMNShape>
@@ -319,15 +279,6 @@
         <dc:Bounds x="622" y="472" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="601" y="515" width="78" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_NotifyDepartmentHead_di" bpmnElement="Task_NotifyDepartmentHead">
-        <dc:Bounds x="530" y="190" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndEvent_EscalationSent_di" bpmnElement="EndEvent_EscalationSent">
-        <dc:Bounds x="672" y="212" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="645" y="255" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_DeterminePackage_di" bpmnElement="Task_DeterminePackage">
@@ -360,11 +311,8 @@
       <bpmndi:BPMNShape id="Task_CreateAccounts_di" bpmnElement="Task_CreateAccounts">
         <dc:Bounds x="1230" y="630" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_OrderEquipment_di" bpmnElement="Task_OrderEquipment">
-        <dc:Bounds x="1380" y="630" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_SetUpWorkstation_di" bpmnElement="Task_SetUpWorkstation">
-        <dc:Bounds x="1530" y="630" width="100" height="80" />
+        <dc:Bounds x="1380" y="630" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_OnSite_di" bpmnElement="Gateway_OnSite" isMarkerVisible="true">
         <dc:Bounds x="1255" y="845" width="50" height="50" />
@@ -419,15 +367,6 @@
       <bpmndi:BPMNEdge id="Flow_ToReminderSent_di" bpmnElement="Flow_ToReminderSent">
         <di:waypoint x="580" y="490" />
         <di:waypoint x="622" y="490" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ToNotifyDepartmentHead_di" bpmnElement="Flow_ToNotifyDepartmentHead">
-        <di:waypoint x="475" y="302" />
-        <di:waypoint x="475" y="230" />
-        <di:waypoint x="530" y="230" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ToEscalationSent_di" bpmnElement="Flow_ToEscalationSent">
-        <di:waypoint x="630" y="230" />
-        <di:waypoint x="672" y="230" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_ToDeterminePackage_di" bpmnElement="Flow_ToDeterminePackage">
         <di:waypoint x="500" y="360" />
@@ -489,16 +428,12 @@
         <di:waypoint x="1150" y="670" />
         <di:waypoint x="1230" y="670" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ToOrderEquipment_di" bpmnElement="Flow_ToOrderEquipment">
+      <bpmndi:BPMNEdge id="Flow_ToSetUpWorkstation_di" bpmnElement="Flow_ToSetUpWorkstation">
         <di:waypoint x="1330" y="670" />
         <di:waypoint x="1380" y="670" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ToSetUpWorkstation_di" bpmnElement="Flow_ToSetUpWorkstation">
-        <di:waypoint x="1480" y="670" />
-        <di:waypoint x="1530" y="670" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_ItPrepared_di" bpmnElement="Flow_ItPrepared">
-        <di:waypoint x="1630" y="670" />
+        <di:waypoint x="1480" y="670" />
         <di:waypoint x="1720" y="670" />
         <di:waypoint x="1720" y="155" />
       </bpmndi:BPMNEdge>
