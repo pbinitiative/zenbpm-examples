@@ -28,7 +28,7 @@ Code that belongs to a page of the documentation.
 | Folder | What it is | Docs |
 |---|---|---|
 | [`getting-started/`](getting-started/) | The projects behind the Getting Started chapters, one folder per chapter | [Getting Started](https://zenbpm.pbinitiative.org/category/getting-started) |
-| [`how-to/`](how-to/) | The complete programs behind the how-to guides, in Go and Java | [How-to guides](https://zenbpm.pbinitiative.org/next/category/how-to-guides) |
+| [`how-to/`](how-to/) | The files and programs behind the how-to guides | [How-to guides](https://zenbpm.pbinitiative.org/next/category/how-to-guides) |
 
 ### Complete examples
 

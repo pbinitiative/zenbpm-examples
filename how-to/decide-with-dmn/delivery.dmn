@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+  xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+  xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+  id="delivery-rules" name="Delivery rules"
+  namespace="https://github.com/pbinitiative/zenbpm-examples">
+  <decision id="delivery" name="Delivery">
+    <decisionTable id="DecisionTable_Delivery" hitPolicy="FIRST">
+      <input id="Input_Express" label="Express delivery">
+        <inputExpression id="InputExpression_Express" typeRef="boolean">
+          <text>order.express</text>
+        </inputExpression>
+      </input>
+      <input id="Input_Total" label="Order total (EUR)">
+        <inputExpression id="InputExpression_Total" typeRef="number">
+          <text>order.total</text>
+        </inputExpression>
+      </input>
+      <output id="Output_Carrier" label="Carrier" name="carrier" typeRef="string" />
+      <output id="Output_Cost" label="Cost (EUR)" name="cost" typeRef="number" />
+      <rule id="Rule_Express">
+        <inputEntry id="UnaryTests_Express_Express">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Express_Total">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Express_Carrier">
+          <text>"courier"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_Express_Cost">
+          <text>14.9</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_FreePost">
+        <inputEntry id="UnaryTests_FreePost_Express">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_FreePost_Total">
+          <text>&gt;= 100</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_FreePost_Carrier">
+          <text>"post"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_FreePost_Cost">
+          <text>0</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_Post">
+        <inputEntry id="UnaryTests_Post_Express">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Post_Total">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Post_Carrier">
+          <text>"post"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_Post_Cost">
+          <text>4.9</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_DeliveryRules">
+      <dmndi:DMNShape id="DMNShape_Delivery" dmnElementRef="delivery">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
