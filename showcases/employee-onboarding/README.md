@@ -56,10 +56,10 @@ curl -X POST http://localhost:8080/v1/process-instances \
     "bpmnProcessId": "employee-onboarding",
     "variables": {
       "employee": {
-        "name": "Jana Novak",
-        "email": "jana.novak@example.com",
+        "name": "Emma Clarke",
+        "email": "emma.clarke@example.com",
         "department": "engineering",
-        "manager": "petr.svoboda",
+        "manager": "james.walker",
         "startDate": "2027-03-01T09:00:00+01:00",
         "remote": false
       }
