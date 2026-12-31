@@ -1,8 +1,7 @@
 # Run the employee onboarding showcase:
 #   docker compose up -d
 #
-# This starts the engine and the UI, deploys the decision and the process, and runs the Go workers.
-# For the Java workers, add docker-compose.java.yml: see the README.
+# This starts the engine and the UI, deploys the decision and the process, and runs the workers.
 
 name: zenbpm-employee-onboarding
 
@@ -36,9 +35,10 @@ services:
         echo "Decision and process deployed."
 
   workers:
-    build: ./workers/go
+    build: ./workers
     environment:
-      ZENBPM_GRPC_ADDR: zenbpm:9090
+      ZENBPM_GRPC_HOST: zenbpm
+      ZENBPM_REST_URL: http://zenbpm:8080/v1
     depends_on:
       zenbpm:
         condition: service_healthy
