@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+  xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+  xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+  id="onboarding-rules" name="Onboarding rules"
+  namespace="https://github.com/pbinitiative/zenbpm-examples">
+  <decision id="onboarding-package" name="Onboarding package">
+    <decisionTable id="DecisionTable_OnboardingPackage" hitPolicy="UNIQUE">
+      <input id="Input_Department" label="Department">
+        <inputExpression id="InputExpression_Department" typeRef="string">
+          <text>employee.department</text>
+        </inputExpression>
+      </input>
+      <input id="Input_AdminAccess" label="Admin access requested">
+        <inputExpression id="InputExpression_AdminAccess" typeRef="boolean">
+          <text>needs.adminAccess</text>
+        </inputExpression>
+      </input>
+      <output id="Output_Equipment" label="Equipment" name="equipment" typeRef="string" />
+      <output id="Output_AccessLevel" label="Access level" name="accessLevel" typeRef="string" />
+      <output id="Output_Orientation" label="Orientation track" name="orientation" typeRef="string" />
+      <rule id="Rule_EngineeringAdmin">
+        <inputEntry id="UnaryTests_EngineeringAdmin_Department">
+          <text>"engineering"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_EngineeringAdmin_AdminAccess">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_EngineeringAdmin_Equipment">
+          <text>"developer laptop"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_EngineeringAdmin_AccessLevel">
+          <text>"privileged"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_EngineeringAdmin_Orientation">
+          <text>"engineering"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_Engineering">
+        <inputEntry id="UnaryTests_Engineering_Department">
+          <text>"engineering"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Engineering_AdminAccess">
+          <text>false</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Engineering_Equipment">
+          <text>"developer laptop"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_Engineering_AccessLevel">
+          <text>"standard"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_Engineering_Orientation">
+          <text>"engineering"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_Sales">
+        <inputEntry id="UnaryTests_Sales_Department">
+          <text>"sales"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Sales_AdminAccess">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Sales_Equipment">
+          <text>"light laptop and phone"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_Sales_AccessLevel">
+          <text>"standard"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_Sales_Orientation">
+          <text>"sales"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_OtherAdmin">
+        <inputEntry id="UnaryTests_OtherAdmin_Department">
+          <text>not("engineering", "sales")</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_OtherAdmin_AdminAccess">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_OtherAdmin_Equipment">
+          <text>"standard laptop"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_OtherAdmin_AccessLevel">
+          <text>"privileged"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_OtherAdmin_Orientation">
+          <text>"general"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_Other">
+        <inputEntry id="UnaryTests_Other_Department">
+          <text>not("engineering", "sales")</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Other_AdminAccess">
+          <text>false</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Other_Equipment">
+          <text>"standard laptop"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_Other_AccessLevel">
+          <text>"standard"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_Other_Orientation">
+          <text>"general"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_OnboardingRules">
+      <dmndi:DMNShape id="DMNShape_OnboardingPackage" dmnElementRef="onboarding-package">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
