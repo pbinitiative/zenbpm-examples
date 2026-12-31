@@ -37,17 +37,21 @@ A full end-to-end employee onboarding application demonstrating how ZenBPM orche
 | [`process/onboarding-package.dmn`](process/onboarding-package.dmn) | The decision `onboarding-package`: department and requested admin access give the equipment and the access level |
 
 1. **Employment contract signed** (start). The instance starts with the variable `employee`: `name`, `email`, `department`, `manager`, `startDate`, `remote`.
-2. **Schedule first-day meeting** (service task). The employee and the hiring manager get the invitation at once, so the employee knows when to come, whatever the state of the preparation.
-3. **Provide onboarding details** (user task, assigned to `employee.manager`). A reminder goes out after 2 days; it does not interrupt the task.
+2. **Send first-day invitation** (send task). The employee and the hiring manager get the invitation at once, so the employee knows when to come, whatever the state of the preparation.
+3. **Provide onboarding details** (user task, assigned to `employee.manager`). While the task is open, a reminder goes out every 2 days, three times at most.
 4. **Determine onboarding package** (business rule task, DMN).
-5. **Approve privileged access** (user task, group `it-security`), only for the access level `privileged`. A rejection returns the request to the hiring manager.
+5. **Approve privileged access** (user task, group `it-security`), only for the access level `privileged`. After a rejection the hiring manager is informed and the onboarding continues with standard access.
 6. **In parallel:**
    - HR: register in payroll (service task)
    - IT: create user accounts (service task), set up workstation (user task, group `it-support`) with the equipment of the package
    - Facilities: prepare desk and access badge (user task, group `facilities`), skipped for a remote employee
 7. **Confirm onboarding is ready** (user task, group `hr`).
 8. **First working day** (timer on `employee.startDate`, a date and time with an offset such as `2027-02-01T09:00:00+01:00`).
-9. **Send welcome message** (service task), **Employee onboarded** (end).
+9. **Send welcome message** (send task), **Employee onboarded** (end).
+
+**Watch the start date** (event sub-process, does not interrupt): 3 days before the first working day it alerts HR, unless the onboarding is confirmed by then.
+
+All e-mails are send tasks with the job type `send-email`; the input variable `template` tells the worker which message to send.
 
 ## Directory Structure
 
