@@ -78,15 +78,27 @@ Things to try:
 
 Stop everything with `docker compose down`.
 
+### With the Java workers
+
+The same workers exist in Go and in Java. `docker compose up -d` runs the Go ones. To run the Java ones instead, add the second compose file:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.java.yml up -d --build
+```
+
+`--build` is needed when you switch, because both variants build the same service.
+
 ## Workers
 
-The workers in [`workers/`](workers/) do no real work. Each one writes a line to the console and completes its job.
+The workers do no real work. Each one writes a line to the console and completes its job. They are written twice, in Go ([`workers/go/`](workers/go/)) and in Java with Spring Boot ([`workers/java/`](workers/java/)), and both do the same.
 
 | Job type | Used by | What it writes | Variables it returns |
 |---|---|---|---|
 | `send-email` | the five send tasks | the template, the recipient and the employee | none |
 | `register-in-payroll` | *Register in payroll* | the employee and a payroll number | `payrollId` |
 | `create-user-accounts` | *Create user accounts* | the account name and the access level | `username` |
+
+Run one variant at a time. If workers of both languages are connected, nothing breaks: the engine gives each job to exactly one worker and spreads the jobs of a type among the workers subscribed to it, so some jobs would be logged by the Go workers and some by the Java ones.
 
 ## Files
 
@@ -96,6 +108,9 @@ showcases/employee-onboarding/
 │   ├── employee-onboarding.bpmn    # The process, with the forms of its user tasks
 │   ├── onboarding-package.dmn      # The decision table
 │   └── employee-onboarding.png     # The diagram on this page
-├── workers/                        # Job workers (Go)
-└── docker-compose.yml              # Engine, UI, deployment and workers
+├── workers/
+│   ├── go/                         # Job workers in Go
+│   └── java/                       # The same job workers in Java (Spring Boot)
+├── docker-compose.yml              # Engine, UI, deployment and the Go workers
+└── docker-compose.java.yml         # Override: the Java workers instead
 ```

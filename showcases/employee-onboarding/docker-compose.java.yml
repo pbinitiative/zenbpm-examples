@@ -1,0 +1,9 @@
+# Run the showcase with the Java workers instead of the Go ones:
+#   docker compose -f docker-compose.yml -f docker-compose.java.yml up -d --build
+
+services:
+  workers:
+    build: ./workers/java
+    environment:
+      ZENBPM_GRPC_HOST: zenbpm
+      ZENBPM_REST_URL: http://zenbpm:8080/v1

@@ -38,7 +38,7 @@ Finished processes and applications, from the simplest to the largest.
 |---|---|---|---|---|
 | [Hello World](examples/processes/01-hello-world/) | A process with one service task and its worker | Go | Docker | `docker compose up -d` in `examples/` |
 | [Commission Payout](examples/processes/02-commission-payout/) | A process with user tasks and forms, and a worker that asks OpenAI to pre-check the request | Go | Docker, an OpenAI API key | `docker compose up -d` in `examples/` |
-| [Employee onboarding](showcases/employee-onboarding/) | A process across four departments with user tasks and forms, a DMN decision, timers, send tasks and an event sub-process; the workers only write to the console | Go | Docker | `docker compose up -d` in its folder |
+| [Employee onboarding](showcases/employee-onboarding/) | A process across four departments with user tasks and forms, a DMN decision, timers, send tasks and an event sub-process; the workers only write to the console | Go, Java | Docker | `docker compose up -d` in its folder |
 | [Contract closing and commission settlement](showcases/contract-closing-commission-settlement/) | A full application: web frontend, backend, workers, a process with user tasks and a DMN decision | Java, React | Docker | `docker compose up -d` in its folder |
 
 The two processes in `examples/` share one worker project, [`examples/workers/`](examples/workers/):
