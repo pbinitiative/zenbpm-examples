@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:zenbpm="http://zenbpm.pbinitiative.org/1.0"
+  id="Definitions_OrderPayment"
+  targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:error id="Error_CardDeclined" name="Card declined" errorCode="CARD_DECLINED" />
+  <bpmn:process id="order-payment" name="Order payment" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_OrderPlaced" name="Order placed">
+      <bpmn:outgoing>Flow_ToChargeCard</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_ChargeCard" name="Charge card">
+      <bpmn:extensionElements>
+        <zenbpm:taskDefinition type="charge-card" retries="3" />
+        <zenbpm:ioMapping>
+          <zenbpm:input source="=order.total" target="amount" />
+        </zenbpm:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToChargeCard</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToOrderPaid</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="BoundaryEvent_CardDeclined" name="Card declined" attachedToRef="Task_ChargeCard">
+      <bpmn:outgoing>Flow_ToAskForPayment</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_CardDeclined" errorRef="Error_CardDeclined" />
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="Task_AskForPayment" name="Ask for another payment method">
+      <bpmn:extensionElements>
+        <zenbpm:taskDefinition type="notify-customer" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToAskForPayment</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToPaymentFailed</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_OrderPaid" name="Order paid">
+      <bpmn:incoming>Flow_ToOrderPaid</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="EndEvent_PaymentFailed" name="Payment failed">
+      <bpmn:incoming>Flow_ToPaymentFailed</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_ToChargeCard" sourceRef="StartEvent_OrderPlaced" targetRef="Task_ChargeCard" />
+    <bpmn:sequenceFlow id="Flow_ToOrderPaid" sourceRef="Task_ChargeCard" targetRef="EndEvent_OrderPaid" />
+    <bpmn:sequenceFlow id="Flow_ToAskForPayment" sourceRef="BoundaryEvent_CardDeclined" targetRef="Task_AskForPayment" />
+    <bpmn:sequenceFlow id="Flow_ToPaymentFailed" sourceRef="Task_AskForPayment" targetRef="EndEvent_PaymentFailed" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_OrderPayment">
+    <bpmndi:BPMNPlane id="BPMNPlane_OrderPayment" bpmnElement="order-payment">
+      <bpmndi:BPMNShape id="StartEvent_OrderPlaced_di" bpmnElement="StartEvent_OrderPlaced">
+        <dc:Bounds x="152" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="139" y="145" width="63" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ChargeCard_di" bpmnElement="Task_ChargeCard">
+        <dc:Bounds x="250" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_CardDeclined_di" bpmnElement="BoundaryEvent_CardDeclined">
+        <dc:Bounds x="292" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="226" y="183" width="67" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AskForPayment_di" bpmnElement="Task_AskForPayment">
+        <dc:Bounds x="400" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_OrderPaid_di" bpmnElement="EndEvent_OrderPaid">
+        <dc:Bounds x="562" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="554" y="145" width="53" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_PaymentFailed_di" bpmnElement="EndEvent_PaymentFailed">
+        <dc:Bounds x="562" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="544" y="265" width="73" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_ToChargeCard_di" bpmnElement="Flow_ToChargeCard">
+        <di:waypoint x="188" y="120" />
+        <di:waypoint x="250" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToOrderPaid_di" bpmnElement="Flow_ToOrderPaid">
+        <di:waypoint x="350" y="120" />
+        <di:waypoint x="562" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToAskForPayment_di" bpmnElement="Flow_ToAskForPayment">
+        <di:waypoint x="310" y="178" />
+        <di:waypoint x="310" y="240" />
+        <di:waypoint x="400" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToPaymentFailed_di" bpmnElement="Flow_ToPaymentFailed">
+        <di:waypoint x="500" y="240" />
+        <di:waypoint x="562" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
