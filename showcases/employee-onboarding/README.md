@@ -34,19 +34,20 @@ A full end-to-end employee onboarding application demonstrating how ZenBPM orche
 | File | What it is |
 |---|---|
 | [`process/employee-onboarding.bpmn`](process/employee-onboarding.bpmn) | The process `employee-onboarding` |
-| [`process/onboarding-package.dmn`](process/onboarding-package.dmn) | The decision `onboarding-package`: department and requested admin access give the equipment, the access level and the orientation track |
+| [`process/onboarding-package.dmn`](process/onboarding-package.dmn) | The decision `onboarding-package`: department and requested admin access give the equipment and the access level |
 
 1. **Employment contract signed** (start). The instance starts with the variable `employee`: `name`, `email`, `department`, `manager`, `startDate`, `remote`.
-2. **Provide onboarding details** (user task, assigned to `employee.manager`). A reminder goes out after 2 days and the department head is notified after 5 days; neither interrupts the task.
-3. **Determine onboarding package** (business rule task, DMN).
-4. **Approve privileged access** (user task, group `it-security`), only for the access level `privileged`. A rejection returns the request to the hiring manager.
-5. **In parallel:**
-   - HR: register in payroll, schedule orientation (service tasks)
+2. **Schedule first-day meeting** (service task). The employee and the hiring manager get the invitation at once, so the employee knows when to come, whatever the state of the preparation.
+3. **Provide onboarding details** (user task, assigned to `employee.manager`). A reminder goes out after 2 days and the department head is notified after 5 days; neither interrupts the task.
+4. **Determine onboarding package** (business rule task, DMN).
+5. **Approve privileged access** (user task, group `it-security`), only for the access level `privileged`. A rejection returns the request to the hiring manager.
+6. **In parallel:**
+   - HR: register in payroll (service task)
    - IT: create user accounts, order equipment (service tasks), set up workstation (user task, group `it-support`)
    - Facilities: prepare desk and access badge (user task, group `facilities`), skipped for a remote employee
-6. **Confirm onboarding is ready** (user task, group `hr`).
-7. **First working day** (timer on `employee.startDate`, a date and time with an offset such as `2027-02-01T09:00:00+01:00`).
-8. **Send welcome message** (service task), **Hold welcome meeting** (user task, hiring manager), **Employee onboarded** (end).
+7. **Confirm onboarding is ready** (user task, group `hr`).
+8. **First working day** (timer on `employee.startDate`, a date and time with an offset such as `2027-02-01T09:00:00+01:00`).
+9. **Send welcome message** (service task), **Employee onboarded** (end).
 
 ## Directory Structure
 

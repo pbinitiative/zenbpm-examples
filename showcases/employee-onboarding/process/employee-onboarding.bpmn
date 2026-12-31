@@ -14,6 +14,7 @@
     <bpmn:laneSet id="LaneSet_EmployeeOnboarding">
       <bpmn:lane id="Lane_HR" name="HR">
         <bpmn:flowNodeRef>StartEvent_ContractSigned</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ScheduleFirstDayMeeting</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_NotifyDepartmentHead</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>EndEvent_EscalationSent</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_DeterminePackage</bpmn:flowNodeRef>
@@ -21,11 +22,11 @@
         <bpmn:flowNodeRef>Gateway_AccessSettled</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_PrepareSplit</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_RegisterPayroll</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_ScheduleOrientation</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_PrepareJoin</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_ConfirmReady</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_FirstDay</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_SendWelcome</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Onboarded</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Manager" name="Hiring manager">
         <bpmn:flowNodeRef>Gateway_DetailsNeeded</bpmn:flowNodeRef>
@@ -34,8 +35,6 @@
         <bpmn:flowNodeRef>BoundaryEvent_Escalation</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_RemindManager</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>EndEvent_ReminderSent</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_WelcomeMeeting</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>EndEvent_Onboarded</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_IT" name="IT">
         <bpmn:flowNodeRef>Task_ApproveAccess</bpmn:flowNodeRef>
@@ -51,8 +50,15 @@
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="StartEvent_ContractSigned" name="Employment contract signed">
-      <bpmn:outgoing>Flow_ToDetailsNeeded</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToScheduleMeeting</bpmn:outgoing>
     </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_ScheduleFirstDayMeeting" name="Schedule first-day meeting">
+      <bpmn:extensionElements>
+        <zenbpm:taskDefinition type="schedule-first-day-meeting" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToScheduleMeeting</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToDetailsNeeded</bpmn:outgoing>
+    </bpmn:serviceTask>
     <bpmn:exclusiveGateway id="Gateway_DetailsNeeded">
       <bpmn:incoming>Flow_ToDetailsNeeded</bpmn:incoming>
       <bpmn:incoming>Flow_AccessRejected</bpmn:incoming>
@@ -147,13 +153,6 @@
         <zenbpm:taskDefinition type="register-in-payroll" retries="3" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_ToRegisterPayroll</bpmn:incoming>
-      <bpmn:outgoing>Flow_ToScheduleOrientation</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="Task_ScheduleOrientation" name="Schedule orientation">
-      <bpmn:extensionElements>
-        <zenbpm:taskDefinition type="schedule-orientation" retries="3" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_ToScheduleOrientation</bpmn:incoming>
       <bpmn:outgoing>Flow_HrPrepared</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:serviceTask id="Task_CreateAccounts" name="Create user accounts">
@@ -227,22 +226,13 @@
         <zenbpm:taskDefinition type="send-welcome-message" retries="3" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_ToSendWelcome</bpmn:incoming>
-      <bpmn:outgoing>Flow_ToWelcomeMeeting</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:userTask id="Task_WelcomeMeeting" name="Hold welcome meeting">
-      <bpmn:extensionElements>
-        <zenbpm:assignmentDefinition assignee="=employee.manager" />
-        <zenbpm:ioMapping>
-          <zenbpm:input source="=employee" target="employee" />
-        </zenbpm:ioMapping>
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_ToWelcomeMeeting</bpmn:incoming>
       <bpmn:outgoing>Flow_ToOnboarded</bpmn:outgoing>
-    </bpmn:userTask>
+    </bpmn:serviceTask>
     <bpmn:endEvent id="EndEvent_Onboarded" name="Employee onboarded">
       <bpmn:incoming>Flow_ToOnboarded</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Flow_ToDetailsNeeded" sourceRef="StartEvent_ContractSigned" targetRef="Gateway_DetailsNeeded" />
+    <bpmn:sequenceFlow id="Flow_ToScheduleMeeting" sourceRef="StartEvent_ContractSigned" targetRef="Task_ScheduleFirstDayMeeting" />
+    <bpmn:sequenceFlow id="Flow_ToDetailsNeeded" sourceRef="Task_ScheduleFirstDayMeeting" targetRef="Gateway_DetailsNeeded" />
     <bpmn:sequenceFlow id="Flow_ToProvideDetails" sourceRef="Gateway_DetailsNeeded" targetRef="Task_ProvideDetails" />
     <bpmn:sequenceFlow id="Flow_ToRemindManager" sourceRef="BoundaryEvent_Reminder" targetRef="Task_RemindManager" />
     <bpmn:sequenceFlow id="Flow_ToReminderSent" sourceRef="Task_RemindManager" targetRef="EndEvent_ReminderSent" />
@@ -261,8 +251,7 @@
     <bpmn:sequenceFlow id="Flow_AccessRejected" name="No" sourceRef="Gateway_AccessApproved" targetRef="Gateway_DetailsNeeded" />
     <bpmn:sequenceFlow id="Flow_ToPrepareSplit" sourceRef="Gateway_AccessSettled" targetRef="Gateway_PrepareSplit" />
     <bpmn:sequenceFlow id="Flow_ToRegisterPayroll" sourceRef="Gateway_PrepareSplit" targetRef="Task_RegisterPayroll" />
-    <bpmn:sequenceFlow id="Flow_ToScheduleOrientation" sourceRef="Task_RegisterPayroll" targetRef="Task_ScheduleOrientation" />
-    <bpmn:sequenceFlow id="Flow_HrPrepared" sourceRef="Task_ScheduleOrientation" targetRef="Gateway_PrepareJoin" />
+    <bpmn:sequenceFlow id="Flow_HrPrepared" sourceRef="Task_RegisterPayroll" targetRef="Gateway_PrepareJoin" />
     <bpmn:sequenceFlow id="Flow_ToCreateAccounts" sourceRef="Gateway_PrepareSplit" targetRef="Task_CreateAccounts" />
     <bpmn:sequenceFlow id="Flow_ToOrderEquipment" sourceRef="Task_CreateAccounts" targetRef="Task_OrderEquipment" />
     <bpmn:sequenceFlow id="Flow_ToSetUpWorkstation" sourceRef="Task_OrderEquipment" targetRef="Task_SetUpWorkstation" />
@@ -277,8 +266,7 @@
     <bpmn:sequenceFlow id="Flow_ToConfirmReady" sourceRef="Gateway_PrepareJoin" targetRef="Task_ConfirmReady" />
     <bpmn:sequenceFlow id="Flow_ToFirstDay" sourceRef="Task_ConfirmReady" targetRef="Event_FirstDay" />
     <bpmn:sequenceFlow id="Flow_ToSendWelcome" sourceRef="Event_FirstDay" targetRef="Task_SendWelcome" />
-    <bpmn:sequenceFlow id="Flow_ToWelcomeMeeting" sourceRef="Task_SendWelcome" targetRef="Task_WelcomeMeeting" />
-    <bpmn:sequenceFlow id="Flow_ToOnboarded" sourceRef="Task_WelcomeMeeting" targetRef="EndEvent_Onboarded" />
+    <bpmn:sequenceFlow id="Flow_ToOnboarded" sourceRef="Task_SendWelcome" targetRef="EndEvent_Onboarded" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_EmployeeOnboarding">
     <bpmndi:BPMNPlane id="BPMNPlane_EmployeeOnboarding" bpmnElement="Collaboration_EmployeeOnboarding">
@@ -298,10 +286,13 @@
         <dc:Bounds x="150" y="780" width="2150" height="180" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="StartEvent_ContractSigned_di" bpmnElement="StartEvent_ContractSigned">
-        <dc:Bounds x="212" y="112" width="36" height="36" />
+        <dc:Bounds x="192" y="112" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="185" y="155" width="90" height="27" />
+          <dc:Bounds x="182" y="155" width="70" height="27" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ScheduleFirstDayMeeting_di" bpmnElement="Task_ScheduleFirstDayMeeting">
+        <dc:Bounds x="280" y="90" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_DetailsNeeded_di" bpmnElement="Gateway_DetailsNeeded" isMarkerVisible="true">
         <dc:Bounds x="305" y="335" width="50" height="50" />
@@ -366,9 +357,6 @@
       <bpmndi:BPMNShape id="Task_RegisterPayroll_di" bpmnElement="Task_RegisterPayroll">
         <dc:Bounds x="1230" y="90" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_ScheduleOrientation_di" bpmnElement="Task_ScheduleOrientation">
-        <dc:Bounds x="1380" y="90" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_CreateAccounts_di" bpmnElement="Task_CreateAccounts">
         <dc:Bounds x="1230" y="630" width="100" height="80" />
       </bpmndi:BPMNShape>
@@ -405,18 +393,18 @@
       <bpmndi:BPMNShape id="Task_SendWelcome_di" bpmnElement="Task_SendWelcome">
         <dc:Bounds x="2040" y="90" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_WelcomeMeeting_di" bpmnElement="Task_WelcomeMeeting">
-        <dc:Bounds x="2040" y="320" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="EndEvent_Onboarded_di" bpmnElement="EndEvent_Onboarded">
-        <dc:Bounds x="2202" y="342" width="36" height="36" />
+        <dc:Bounds x="2192" y="112" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2175" y="385" width="90" height="27" />
+          <dc:Bounds x="2165" y="155" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_ToScheduleMeeting_di" bpmnElement="Flow_ToScheduleMeeting">
+        <di:waypoint x="228" y="130" />
+        <di:waypoint x="280" y="130" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_ToDetailsNeeded_di" bpmnElement="Flow_ToDetailsNeeded">
-        <di:waypoint x="248" y="130" />
-        <di:waypoint x="330" y="130" />
+        <di:waypoint x="330" y="170" />
         <di:waypoint x="330" y="335" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_ToProvideDetails_di" bpmnElement="Flow_ToProvideDetails">
@@ -492,12 +480,8 @@
         <di:waypoint x="1175" y="130" />
         <di:waypoint x="1230" y="130" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ToScheduleOrientation_di" bpmnElement="Flow_ToScheduleOrientation">
-        <di:waypoint x="1330" y="130" />
-        <di:waypoint x="1380" y="130" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_HrPrepared_di" bpmnElement="Flow_HrPrepared">
-        <di:waypoint x="1480" y="130" />
+        <di:waypoint x="1330" y="130" />
         <di:waypoint x="1695" y="130" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_ToCreateAccounts_di" bpmnElement="Flow_ToCreateAccounts">
@@ -560,13 +544,9 @@
         <di:waypoint x="1988" y="130" />
         <di:waypoint x="2040" y="130" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ToWelcomeMeeting_di" bpmnElement="Flow_ToWelcomeMeeting">
-        <di:waypoint x="2090" y="170" />
-        <di:waypoint x="2090" y="320" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_ToOnboarded_di" bpmnElement="Flow_ToOnboarded">
-        <di:waypoint x="2140" y="360" />
-        <di:waypoint x="2202" y="360" />
+        <di:waypoint x="2140" y="130" />
+        <di:waypoint x="2192" y="130" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

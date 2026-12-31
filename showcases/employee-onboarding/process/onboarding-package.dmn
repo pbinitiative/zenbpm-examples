@@ -18,7 +18,6 @@
       </input>
       <output id="Output_Equipment" label="Equipment" name="equipment" typeRef="string" />
       <output id="Output_AccessLevel" label="Access level" name="accessLevel" typeRef="string" />
-      <output id="Output_Orientation" label="Orientation track" name="orientation" typeRef="string" />
       <rule id="Rule_EngineeringAdmin">
         <inputEntry id="UnaryTests_EngineeringAdmin_Department">
           <text>"engineering"</text>
@@ -31,9 +30,6 @@
         </outputEntry>
         <outputEntry id="LiteralExpression_EngineeringAdmin_AccessLevel">
           <text>"privileged"</text>
-        </outputEntry>
-        <outputEntry id="LiteralExpression_EngineeringAdmin_Orientation">
-          <text>"engineering"</text>
         </outputEntry>
       </rule>
       <rule id="Rule_Engineering">
@@ -49,9 +45,6 @@
         <outputEntry id="LiteralExpression_Engineering_AccessLevel">
           <text>"standard"</text>
         </outputEntry>
-        <outputEntry id="LiteralExpression_Engineering_Orientation">
-          <text>"engineering"</text>
-        </outputEntry>
       </rule>
       <rule id="Rule_Sales">
         <inputEntry id="UnaryTests_Sales_Department">
@@ -65,9 +58,6 @@
         </outputEntry>
         <outputEntry id="LiteralExpression_Sales_AccessLevel">
           <text>"standard"</text>
-        </outputEntry>
-        <outputEntry id="LiteralExpression_Sales_Orientation">
-          <text>"sales"</text>
         </outputEntry>
       </rule>
       <rule id="Rule_OtherAdmin">
@@ -83,9 +73,6 @@
         <outputEntry id="LiteralExpression_OtherAdmin_AccessLevel">
           <text>"privileged"</text>
         </outputEntry>
-        <outputEntry id="LiteralExpression_OtherAdmin_Orientation">
-          <text>"general"</text>
-        </outputEntry>
       </rule>
       <rule id="Rule_Other">
         <inputEntry id="UnaryTests_Other_Department">
@@ -99,9 +86,6 @@
         </outputEntry>
         <outputEntry id="LiteralExpression_Other_AccessLevel">
           <text>"standard"</text>
-        </outputEntry>
-        <outputEntry id="LiteralExpression_Other_Orientation">
-          <text>"general"</text>
         </outputEntry>
       </rule>
     </decisionTable>
