@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 19,
+  "type": "default",
+  "id": "Form_SetUpWorkstation",
+  "components": [
+    {
+      "type": "text",
+      "id": "Text_Intro",
+      "text": "Prepare the equipment and complete the task when it is ready."
+    },
+    {
+      "type": "textfield",
+      "id": "Field_employee_name",
+      "key": "employee.name",
+      "label": "Employee",
+      "readonly": true
+    },
+    {
+      "type": "textfield",
+      "id": "Field_equipment",
+      "key": "equipment",
+      "label": "Equipment",
+      "readonly": true
+    },
+    {
+      "type": "textfield",
+      "id": "Field_employee_startDate",
+      "key": "employee.startDate",
+      "label": "First working day",
+      "readonly": true
+    }
+  ]
+}

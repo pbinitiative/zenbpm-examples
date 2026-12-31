@@ -78,6 +78,20 @@ Things to try:
 
 Stop everything with `docker compose down`.
 
+## Forms
+
+Every user task has a form, which the ZenBPM UI shows when you complete the task. A form is stored inside the process file, as the input mapping `ZEN_FORM` of its task. To see or change one, open the process in the designer of the UI, select the user task and choose **Design Form** under **Zen Form**.
+
+The files in [`process/forms/`](process/forms/) hold the same forms as readable JSON. The engine does not read them: after you change one, paste it into the **JSON** tab of the form designer and deploy the process again.
+
+| User task | Form |
+|---|---|
+| *Provide onboarding details* | [`process/forms/Task_ProvideDetails.json`](process/forms/Task_ProvideDetails.json) |
+| *Approve privileged access* | [`process/forms/Task_ApproveAccess.json`](process/forms/Task_ApproveAccess.json) |
+| *Set up workstation* | [`process/forms/Task_SetUpWorkstation.json`](process/forms/Task_SetUpWorkstation.json) |
+| *Prepare desk and access badge* | [`process/forms/Task_PrepareWorkplace.json`](process/forms/Task_PrepareWorkplace.json) |
+| *Confirm onboarding is ready* | [`process/forms/Task_ConfirmReady.json`](process/forms/Task_ConfirmReady.json) |
+
 ## Workers
 
 The workers do no real work. Each one writes a line to the console and completes its job. They are a Spring Boot application in [`workers/`](workers/) that uses the ZenBPM Java client.
@@ -94,6 +108,7 @@ The workers do no real work. Each one writes a line to the console and completes
 showcases/employee-onboarding/
 ├── process/
 │   ├── employee-onboarding.bpmn    # The process, with the forms of its user tasks
+│   ├── forms/                      # The same forms as readable JSON files, one per user task
 │   ├── onboarding-package.dmn      # The decision table
 │   └── employee-onboarding.png     # The diagram on this page
 ├── workers/                        # Job workers (Java, Spring Boot)

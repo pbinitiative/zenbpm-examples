@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 19,
+  "type": "default",
+  "id": "Form_ProvideDetails",
+  "components": [
+    {
+      "type": "text",
+      "id": "Text_Intro",
+      "text": "Tell HR and IT what the new employee needs."
+    },
+    {
+      "type": "textfield",
+      "id": "Field_employee_name",
+      "key": "employee.name",
+      "label": "Employee",
+      "readonly": true
+    },
+    {
+      "type": "textfield",
+      "id": "Field_employee_department",
+      "key": "employee.department",
+      "label": "Department",
+      "readonly": true
+    },
+    {
+      "type": "textfield",
+      "id": "Field_employee_startDate",
+      "key": "employee.startDate",
+      "label": "First working day",
+      "readonly": true
+    },
+    {
+      "type": "radio",
+      "id": "Field_needs_adminAccess",
+      "key": "needs.adminAccess",
+      "label": "Does the employee need administrator access?",
+      "values": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "Field_needs_notes",
+      "key": "needs.notes",
+      "label": "Notes for IT and HR"
+    }
+  ]
+}

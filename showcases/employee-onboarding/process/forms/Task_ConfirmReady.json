@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 19,
+  "type": "default",
+  "id": "Form_ConfirmReady",
+  "components": [
+    {
+      "type": "text",
+      "id": "Text_Intro",
+      "text": "HR, IT and Facilities have finished. Confirm that everything is ready for the first working day."
+    },
+    {
+      "type": "textfield",
+      "id": "Field_employee_name",
+      "key": "employee.name",
+      "label": "Employee",
+      "readonly": true
+    },
+    {
+      "type": "textfield",
+      "id": "Field_employee_department",
+      "key": "employee.department",
+      "label": "Department",
+      "readonly": true
+    },
+    {
+      "type": "textfield",
+      "id": "Field_employee_startDate",
+      "key": "employee.startDate",
+      "label": "First working day",
+      "readonly": true
+    }
+  ]
+}
