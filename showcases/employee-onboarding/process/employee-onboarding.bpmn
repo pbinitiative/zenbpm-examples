@@ -66,6 +66,7 @@
         <zenbpm:assignmentDefinition assignee="=employee.manager" />
         <zenbpm:ioMapping>
           <zenbpm:input source="=employee" target="employee" />
+          <zenbpm:input source="=&#34;{\&#34;schemaVersion\&#34;:19,\&#34;type\&#34;:\&#34;default\&#34;,\&#34;id\&#34;:\&#34;Form_ProvideDetails\&#34;,\&#34;components\&#34;:[{\&#34;type\&#34;:\&#34;text\&#34;,\&#34;id\&#34;:\&#34;Text_Intro\&#34;,\&#34;text\&#34;:\&#34;Tell HR and IT what the new employee needs.\&#34;},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_name\&#34;,\&#34;key\&#34;:\&#34;employee.name\&#34;,\&#34;label\&#34;:\&#34;Employee\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_department\&#34;,\&#34;key\&#34;:\&#34;employee.department\&#34;,\&#34;label\&#34;:\&#34;Department\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_startDate\&#34;,\&#34;key\&#34;:\&#34;employee.startDate\&#34;,\&#34;label\&#34;:\&#34;First working day\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;radio\&#34;,\&#34;id\&#34;:\&#34;Field_needs_adminAccess\&#34;,\&#34;key\&#34;:\&#34;needs.adminAccess\&#34;,\&#34;label\&#34;:\&#34;Does the employee need administrator access?\&#34;,\&#34;values\&#34;:[{\&#34;label\&#34;:\&#34;Yes\&#34;,\&#34;value\&#34;:true},{\&#34;label\&#34;:\&#34;No\&#34;,\&#34;value\&#34;:false}],\&#34;validate\&#34;:{\&#34;required\&#34;:true}},{\&#34;type\&#34;:\&#34;textarea\&#34;,\&#34;id\&#34;:\&#34;Field_needs_notes\&#34;,\&#34;key\&#34;:\&#34;needs.notes\&#34;,\&#34;label\&#34;:\&#34;Notes for IT and HR\&#34;}]}&#34;" target="ZEN_FORM" />
           <zenbpm:output source="=needs" target="needs" />
         </zenbpm:ioMapping>
       </bpmn:extensionElements>
@@ -113,6 +114,7 @@
         <zenbpm:ioMapping>
           <zenbpm:input source="=employee" target="employee" />
           <zenbpm:input source="=needs" target="needs" />
+          <zenbpm:input source="=&#34;{\&#34;schemaVersion\&#34;:19,\&#34;type\&#34;:\&#34;default\&#34;,\&#34;id\&#34;:\&#34;Form_ApproveAccess\&#34;,\&#34;components\&#34;:[{\&#34;type\&#34;:\&#34;text\&#34;,\&#34;id\&#34;:\&#34;Text_Intro\&#34;,\&#34;text\&#34;:\&#34;The hiring manager asks for administrator access.\&#34;},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_name\&#34;,\&#34;key\&#34;:\&#34;employee.name\&#34;,\&#34;label\&#34;:\&#34;Employee\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_department\&#34;,\&#34;key\&#34;:\&#34;employee.department\&#34;,\&#34;label\&#34;:\&#34;Department\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_needs_notes\&#34;,\&#34;key\&#34;:\&#34;needs.notes\&#34;,\&#34;label\&#34;:\&#34;Notes of the hiring manager\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;radio\&#34;,\&#34;id\&#34;:\&#34;Field_accessApproved\&#34;,\&#34;key\&#34;:\&#34;accessApproved\&#34;,\&#34;label\&#34;:\&#34;Approve administrator access?\&#34;,\&#34;values\&#34;:[{\&#34;label\&#34;:\&#34;Yes\&#34;,\&#34;value\&#34;:true},{\&#34;label\&#34;:\&#34;No\&#34;,\&#34;value\&#34;:false}],\&#34;validate\&#34;:{\&#34;required\&#34;:true}}]}&#34;" target="ZEN_FORM" />
           <zenbpm:output source="=accessApproved" target="accessApproved" />
         </zenbpm:ioMapping>
       </bpmn:extensionElements>
@@ -175,6 +177,8 @@
         <zenbpm:ioMapping>
           <zenbpm:input source="=employee" target="employee" />
           <zenbpm:input source="=package.equipment" target="equipment" />
+          <zenbpm:input source="=&#34;{\&#34;schemaVersion\&#34;:19,\&#34;type\&#34;:\&#34;default\&#34;,\&#34;id\&#34;:\&#34;Form_SetUpWorkstation\&#34;,\&#34;components\&#34;:[{\&#34;type\&#34;:\&#34;text\&#34;,\&#34;id\&#34;:\&#34;Text_Intro\&#34;,\&#34;text\&#34;:\&#34;Prepare the equipment and complete the task when it is ready.\&#34;},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_name\&#34;,\&#34;key\&#34;:\&#34;employee.name\&#34;,\&#34;label\&#34;:\&#34;Employee\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_equipment\&#34;,\&#34;key\&#34;:\&#34;equipment\&#34;,\&#34;label\&#34;:\&#34;Equipment\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_startDate\&#34;,\&#34;key\&#34;:\&#34;employee.startDate\&#34;,\&#34;label\&#34;:\&#34;First working day\&#34;,\&#34;readonly\&#34;:true}]}&#34;" target="ZEN_FORM" />
+          <zenbpm:output source="=true" target="workstationReady" />
         </zenbpm:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_ToSetUpWorkstation</bpmn:incoming>
@@ -188,6 +192,11 @@
     <bpmn:userTask id="Task_PrepareWorkplace" name="Prepare desk and access badge">
       <bpmn:extensionElements>
         <zenbpm:assignmentDefinition candidateGroups="facilities" />
+        <zenbpm:ioMapping>
+          <zenbpm:input source="=employee" target="employee" />
+          <zenbpm:input source="=&#34;{\&#34;schemaVersion\&#34;:19,\&#34;type\&#34;:\&#34;default\&#34;,\&#34;id\&#34;:\&#34;Form_PrepareWorkplace\&#34;,\&#34;components\&#34;:[{\&#34;type\&#34;:\&#34;text\&#34;,\&#34;id\&#34;:\&#34;Text_Intro\&#34;,\&#34;text\&#34;:\&#34;Assign a desk, prepare the access badge and complete the task.\&#34;},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_name\&#34;,\&#34;key\&#34;:\&#34;employee.name\&#34;,\&#34;label\&#34;:\&#34;Employee\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_department\&#34;,\&#34;key\&#34;:\&#34;employee.department\&#34;,\&#34;label\&#34;:\&#34;Department\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_startDate\&#34;,\&#34;key\&#34;:\&#34;employee.startDate\&#34;,\&#34;label\&#34;:\&#34;First working day\&#34;,\&#34;readonly\&#34;:true}]}&#34;" target="ZEN_FORM" />
+          <zenbpm:output source="=true" target="workplaceReady" />
+        </zenbpm:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_OnSite</bpmn:incoming>
       <bpmn:outgoing>Flow_ToWorkplaceSettled</bpmn:outgoing>
@@ -207,6 +216,8 @@
       <bpmn:extensionElements>
         <zenbpm:assignmentDefinition candidateGroups="hr" />
         <zenbpm:ioMapping>
+          <zenbpm:input source="=employee" target="employee" />
+          <zenbpm:input source="=&#34;{\&#34;schemaVersion\&#34;:19,\&#34;type\&#34;:\&#34;default\&#34;,\&#34;id\&#34;:\&#34;Form_ConfirmReady\&#34;,\&#34;components\&#34;:[{\&#34;type\&#34;:\&#34;text\&#34;,\&#34;id\&#34;:\&#34;Text_Intro\&#34;,\&#34;text\&#34;:\&#34;HR, IT and Facilities have finished. Confirm that everything is ready for the first working day.\&#34;},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_name\&#34;,\&#34;key\&#34;:\&#34;employee.name\&#34;,\&#34;label\&#34;:\&#34;Employee\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_department\&#34;,\&#34;key\&#34;:\&#34;employee.department\&#34;,\&#34;label\&#34;:\&#34;Department\&#34;,\&#34;readonly\&#34;:true},{\&#34;type\&#34;:\&#34;textfield\&#34;,\&#34;id\&#34;:\&#34;Field_employee_startDate\&#34;,\&#34;key\&#34;:\&#34;employee.startDate\&#34;,\&#34;label\&#34;:\&#34;First working day\&#34;,\&#34;readonly\&#34;:true}]}&#34;" target="ZEN_FORM" />
           <zenbpm:output source="=true" target="onboardingReady" />
         </zenbpm:ioMapping>
       </bpmn:extensionElements>

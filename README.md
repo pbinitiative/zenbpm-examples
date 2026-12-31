@@ -38,9 +38,8 @@ Finished processes and applications, from the simplest to the largest.
 |---|---|---|---|---|
 | [Hello World](examples/processes/01-hello-world/) | A process with one service task and its worker | Go | Docker | `docker compose up -d` in `examples/` |
 | [Commission Payout](examples/processes/02-commission-payout/) | A process with user tasks and forms, and a worker that asks OpenAI to pre-check the request | Go | Docker, an OpenAI API key | `docker compose up -d` in `examples/` |
+| [Employee onboarding](showcases/employee-onboarding/) | A process across four departments with user tasks and forms, a DMN decision, timers, send tasks and an event sub-process; the workers only write to the console | Go | Docker | `docker compose up -d` in its folder |
 | [Contract closing and commission settlement](showcases/contract-closing-commission-settlement/) | A full application: web frontend, backend, workers, a process with user tasks and a DMN decision | Java, React | Docker | `docker compose up -d` in its folder |
-
-Planned: [Employee onboarding](showcases/employee-onboarding/), which is a scaffold without code so far.
 
 The two processes in `examples/` share one worker project, [`examples/workers/`](examples/workers/):
 
@@ -64,9 +63,9 @@ zenbpm-examples/
 │   │   ├── 01-hello-world/
 │   │   └── 02-commission-payout/
 │   └── workers/                    # One Go project for all workers
-├── showcases/                      # Complete examples: full applications
+├── showcases/                      # Complete examples: larger processes and applications
 │   ├── contract-closing-commission-settlement/
-│   └── employee-onboarding/        # Planned
+│   └── employee-onboarding/
 └── utils/
     └── scripts/deploy-process.sh   # Deploys a BPMN file over the REST API
 ```
